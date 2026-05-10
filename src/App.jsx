@@ -75,15 +75,16 @@ export default function App() {
     setEditingId(null);
   };
 
-  // Progress Calculation: Average of all task progress
+  // Progress Calculation
   const stats = {
     total: todos.length,
     completed: todos.filter((t) => t.completed).length,
-    percent: todos.length
-      ? Math.round(
-          todos.reduce((acc, curr) => acc + curr.progress, 0) / todos.length,
-        )
-      : 0,
+    percent:
+      todos.length > 0
+        ? Math.round(
+            todos.reduce((acc, curr) => acc + curr.progress, 0) / todos.length,
+          )
+        : 0,
   };
 
   const filteredTodos = todos.filter(
